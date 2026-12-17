@@ -1,21 +1,20 @@
 import os
 from html import escape
-import urllib.request
 
-from flask import Flask, Response, request
+from flask import Flask, Response, request, redirect
 
 app = Flask(__name__, static_folder=None)
 
 # ---- EDIT THESE ----
 BRAND = "PROTECTOR"
-DEV = "RUSHAN"  # leave as "" to hide the developer name
+DEV = "LAKSHY"
 MESSAGE = "This script is protected. Source code is encrypted and locked."
 
-# Paste your real LuaProtect loader link here:
-PROTECTED_LOADER = "https://cdn.luaprotect.dev/u/XXXXXX/YYYYYYYY"
+# Your real LuaProtect link
+PROTECTED_LOADER = "https://cdn.luaprotect.dev/u/dff02f/FcR0fQg8a8O2EsrY"
 # --------------------
 
-BASE_URL = os.environ.get("PUBLIC_URL", "https://your-app.onrender.com")
+BASE_URL = os.environ.get("PUBLIC_URL", "https://hj-74bm.onrender.com")
 
 PAGE = r"""<!doctype html>
 <html lang="en"><head>
@@ -99,7 +98,6 @@ PAGE = r"""<!doctype html>
 </div></div>
 
 <script>
-  /* matrix rain */
   var c = document.getElementById('bg'), x = c.getContext('2d'), cols, drops;
   var chars = '01ABCDEF<>/[]#$%&*+'.split('');
   function init(){
@@ -119,7 +117,6 @@ PAGE = r"""<!doctype html>
     }
   }, 50);
 
-  /* typing terminal */
   var lines = [
     ['connecting to server', 'OK', 'ok'],
     ['scanning request', 'BROWSER', 'warn'],
@@ -136,7 +133,6 @@ PAGE = r"""<!doctype html>
   }
   setTimeout(nextLine, 500);
 
-  /* copy button */
   function fallback(t){
     var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a);
     a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove();
@@ -179,25 +175,13 @@ def page() -> Response:
     return resp
 
 
-def load_payload() -> str:
-    try:
-        req = urllib.request.Request(
-            PROTECTED_LOADER,
-            headers={"User-Agent": "Roblox/WinInet"}
-        )
-        with urllib.request.urlopen(req, timeout=10) as r:
-            return r.read().decode("utf-8")
-    except Exception as e:
-        return f"-- Failed to load protected script: {e}"
-
-
 @app.route("/load")
 def load():
     if looks_like_browser(request):
         return page()
-    resp = Response(load_payload(), mimetype="text/plain")
-    resp.headers["Cache-Control"] = "no-store"
-    return resp
+    
+    # Clean 302 redirect to LuaProtect (best method)
+    return redirect(PROTECTED_LOADER, code=302)
 
 
 @app.route("/", defaults={"path": ""})
