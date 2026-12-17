@@ -7,7 +7,7 @@ app = Flask(__name__, static_folder=None)
 
 # ---- EDIT THESE ----
 BRAND = "PROTECTOR"
-DEV = "LAKSHY"
+DEV = "RUSHAN"
 MESSAGE = "This script is protected. Source code is encrypted and locked."
 
 # Your real LuaProtect link
